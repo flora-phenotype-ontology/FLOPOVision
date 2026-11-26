@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flopovision"
+version = "0.1.0"
+description = "Plant traits from a photograph: trait heads on BioCLIP 2, trained on flora descriptions annotated with the Flora Phenotype Ontology (FLOPO)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["torch", "open_clip_torch>=2.24", "safetensors", "huggingface_hub", "pillow"]
+
+[project.scripts]
+flopovision = "flopovision.model:main"
+
+[project.urls]
+Model = "https://huggingface.co/bio-ontology-research-group/FLOPOVision"
+Ontology = "https://github.com/flora-phenotype-ontology/flopoontology"
+
+[tool.setuptools]
+packages = ["flopovision"]
